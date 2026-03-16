@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobzone - Job Role Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style-dark.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>Jobzone</h1>
+            </div>
+            
+            <nav class="navigation">
+                <h3>Go to</h3>
+                <ul>
+                    <li class="active">
+                        <a href="#home">
+                            <span class="nav-dot"></span>
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#profile">
+                            <span class="nav-dot"></span>
+                            Profile
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#dashboard">
+                            <span class="nav-dot"></span>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#predictions">
+                            <span class="nav-dot"></span>
+                            Job Predictions
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#insights">
+                            <span class="nav-dot"></span>
+                            Insights
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="account-section">
+                <h3>Account</h3>
+                <div class="user-info">
+                    <div class="user-name">R Pavani</div>
+                    <div class="user-email">pavaniravulapalli2006@gmail.com</div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="header-actions">
+                    <button class="deploy-btn" onclick="showDeploy()">Deploy</button>
+                    <div class="menu-dots" onclick="showMenu()">⋮</div>
+                </div>
+            </header>
+            
+            <div class="content">
+                <h1 class="welcome-title">Welcome to the Job Role Prediction</h1>
+                <p class="welcome-description">
+                    Predict the most suitable job role based on your education details and academic performance. 
+                    Your predictions are stored in your dashboard history.
+                </p>
+
+                <!-- Prediction Section -->
+                <div class="prediction-section">
+                    <h2>Predict Your Job Role</h2>
+                    <form id="predictionForm" class="prediction-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="degree">Degree</label>
+                                <select id="degree" required>
+                                    <option value="">Select Degree</option>
+                                    <option value="B.Tech">B.Tech</option>
+                                    <option value="B.Sc">B.Sc</option>
+                                    <option value="B.Com">B.Com</option>
+                                    <option value="M.Tech">M.Tech</option>
+                                    <option value="MBA">MBA</option>
+                                    <option value="MCA">MCA</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="specialization">Specialization</label>
+                                <select id="specialization" required>
+                                    <option value="">Select Specialization</option>
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Mechanical">Mechanical</option>
+                                    <option value="Commerce">Commerce</option>
+                                    <option value="AI & ML">AI & ML</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="Data Science">Data Science</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Civil">Civil</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="experience">Years of Experience</label>
+                            <input type="number" id="experience" step="0.1" min="0" max="50" value="2.0" required>
+                        </div>
+                        
+                        <button type="submit" class="predict-btn">Predict Job Role</button>
+                    </form>
+                    
+                    <div id="predictionResult" class="prediction-result" style="display: none;">
+                        <div class="result-content">
+                            <h3>Predicted Job Role</h3>
+                            <p id="predictedJob">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Section -->
+                <div class="chart-section">
+                    <h2>Job Role Distribution</h2>
+                    <div class="chart-container">
+                        <canvas id="jobDistributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script-dark.js') }}"></script>
+</body>
+</html>
